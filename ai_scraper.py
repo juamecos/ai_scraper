@@ -1,6 +1,7 @@
 import streamlit as st
 import time
-from langchain_community.document_loaders import SeleniumURLLoader
+## Loader compatible con Streamlit Cloud
+from langchain_community.document_loaders import WebBaseLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_ollama import OllamaEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
@@ -24,7 +25,7 @@ def load_and_split_documents(url):
     """Carga el contenido de la URL, lo divide en fragmentos y mide el tiempo."""
     try:
         start_time = time.time()
-        loader = SeleniumURLLoader(urls=[url])
+        loader = WebBaseLoader(url)
         documents = loader.load()
         load_time = time.time() - start_time
         st.session_state['load_time'] = load_time
